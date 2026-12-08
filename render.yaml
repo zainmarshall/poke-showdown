@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: poke-showdown
+    runtime: node
+    plan: free
+    region: virginia
+    buildCommand: sh render/build.sh
+    startCommand: sh render/start.sh
+    healthCheckPath: /showdown/info
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: RELAY_URL
+        value: https://poke.sites.tjhsst.edu
